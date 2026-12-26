@@ -11,10 +11,9 @@ Open [http://localhost:3000](http://localhost:3000).
 
 ## GitHub Pages deployment
 
-The site is exported as static files into `out/`. The GitHub Actions workflow deploys that folder to GitHub Pages whenever changes are pushed to `main`.
+The site exports to `out/`. Since GitHub Actions runners are blocked on this account, deployment uses a `gh-pages` branch instead:
 
-1. Push the repository to GitHub.
-2. In the repository settings, open **Pages** and set the source to **GitHub Actions**.
-3. Push to `main` or run the **Deploy portfolio to GitHub Pages** workflow manually.
+1. In repository **Settings → Pages**, choose **Deploy from a branch**, then select `gh-pages` and `/(root)`.
+2. The `gh-pages` branch contains the exported site and `.nojekyll`.
 
-Project repositories are deployed under `/<repository>/`; a `<owner>.github.io` repository is deployed at the domain root. The build adjusts internal links and public asset URLs for either location.
+Project repositories use `/<repository>/`; `<owner>.github.io` repositories use the domain root. Internal links and public assets are built for the correct path. Updating the site requires building and publishing a fresh static export to `gh-pages`.
