@@ -1,26 +1,120 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --brand-deep: #2347f5;
+  --brand-vibrant: #00bfae;
+  --brand-sand: #ffc400;
+  --retro-red: #ff5537;
+  --retro-blue: #2347f5;
+  --retro-green: #00bfae;
+  --retro-pink: #f49bc1;
+  --retro-orange: #ff8a24;
+  --ink-black: #111111;
+  --surface-white: #ffffff;
+  --error-red: #d92d20;
+
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-brand-deep: var(--brand-deep);
+  --color-brand-vibrant: var(--brand-vibrant);
+  --color-brand-sand: var(--brand-sand);
+  --color-retro-red: var(--retro-red);
+  --color-retro-blue: var(--retro-blue);
+  --color-retro-green: var(--retro-green);
+  --color-retro-pink: var(--retro-pink);
+  --color-retro-orange: var(--retro-orange);
+  --color-ink: var(--ink-black);
+  --color-surface: var(--surface-white);
+  --color-error: var(--error-red);
+
+  --font-sans: var(--font-allo), -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-display: var(--font-allo), -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: var(--font-allo), monospace;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  scroll-behavior: smooth;
+  background-color: var(--surface-white);
+  color: var(--ink-black);
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-sans);
+  background-color: var(--surface-white);
+  color: var(--ink-black);
+  overflow-x: hidden;
+}
+
+/* Retro tiled wall backdrop for Hero */
+.bg-retro-tiles {
+  background-color: #ffc400;
+  background-image:
+    linear-gradient(to right, rgba(35, 71, 245, 0.2) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(35, 71, 245, 0.2) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+
+.about-paper {
+  background-color: #fff9e3;
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent 0,
+    transparent 61px,
+    rgba(35, 71, 245, 0.08) 62px,
+    rgba(35, 71, 245, 0.08) 63px,
+    transparent 64px
+  );
+}
+
+/* Soft modern-retro offset shadows */
+.retro-shadow-sm {
+  box-shadow: 0 3px 0 #000000;
+}
+
+.retro-shadow-md {
+  box-shadow: 4px 4px 0 #000000;
+}
+
+.retro-shadow-lg {
+  box-shadow: 6px 6px 0 #000000;
+}
+
+/* Tactile press physics */
+.retro-press {
+  transition:
+    transform 140ms var(--ease-out),
+    box-shadow 140ms var(--ease-out),
+    background-color 140ms var(--ease-out);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .retro-press:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 0 #000000;
+  }
+}
+
+.retro-press:active {
+  transform: translateY(2px);
+  box-shadow: 0 1px 0 #000000;
+}
+
+.retro-press:focus-visible {
+  outline: 3px solid var(--brand-deep);
+  outline-offset: 3px;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .retro-press {
+    transition: none;
+  }
 }
