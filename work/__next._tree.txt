@@ -1,0 +1,8 @@
+:HL["/solomon-george/_next/static/chunks/3hmvj2tdni525.css","style"]
+:HL["/solomon-george/_next/static/media/Allo_Black-s.p.045-zbribiwxn.otf","font",{"crossOrigin":"","type":"font/otf"}]
+:HL["/solomon-george/_next/static/media/Allo_Bold-s.p.3_yl0ividl_79.otf","font",{"crossOrigin":"","type":"font/otf"}]
+:HL["/solomon-george/_next/static/media/Allo_Medium-s.p.14d_a4veso2_z.otf","font",{"crossOrigin":"","type":"font/otf"}]
+:HL["/solomon-george/_next/static/media/Allo_Regular-s.p.3mw5ytynmpy9n.otf","font",{"crossOrigin":"","type":"font/otf"}]
+2:[["children",{"s":"__PAGE__","h":160}]]
+1:[["children",{"s":"work","h":64,"c":"$Q2"}]]
+0:{"b":"o79RXeYoGYRBbLCeun_a_","t":{"t":{"s":"","h":16,"c":"$Q1"}}}
