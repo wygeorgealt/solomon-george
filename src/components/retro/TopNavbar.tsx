@@ -26,7 +26,7 @@ export function TopNavbar() {
   };
 
   return (
-    <header className="sticky top-0 z-40 w-full border-b-2 border-black bg-[#2347F5] text-white">
+    <header className="reading-progress sticky top-0 z-40 w-full border-b-2 border-black bg-[#2347F5] text-white">
       <div className="mx-auto flex h-20 max-w-6xl items-center justify-between gap-4 px-5 sm:px-8">
         {/* Left: Wordmark */}
         <Link

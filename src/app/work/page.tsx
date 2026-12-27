@@ -116,7 +116,7 @@ export default function WorkPage() {
           className="space-y-8 sm:space-y-10"
         >
           {caseStudies.map((study, index) => (
-            <MotionReveal key={study.slug} delay={0.05 * (index + 1)}>
+            <MotionReveal key={study.slug} variant="card" delay={0.06 * (index % 3)}>
               <RetroWindow
                 titleId={study.idCode}
                 badge={study.year}

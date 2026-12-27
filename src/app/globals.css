@@ -118,3 +118,62 @@ body {
     transition: none;
   }
 }
+
+/* Keep the sticky navigation stationary when a new page mounts. */
+main {
+  animation: page-enter 200ms var(--ease-out);
+}
+
+@keyframes page-enter {
+  from { opacity: 0.5; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .reveal {
+    transition: opacity 320ms var(--ease-out), transform 500ms var(--ease-out);
+  }
+
+  .reveal[data-visible="false"]:not(:focus-within) {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+
+  .reveal-card[data-visible="false"]:not(:focus-within) {
+    transform: translateY(28px) scale(0.96);
+  }
+
+  .reveal-photo[data-visible="false"]:not(:focus-within) {
+    transform: translateY(20px) rotate(-4deg) scale(0.95);
+  }
+
+  .reveal:focus-within {
+    transition: none;
+  }
+
+  .reveal[data-visible="true"] .scribble-underline {
+    animation: draw-line 500ms var(--ease-out) 200ms backwards;
+  }
+
+  @keyframes draw-line {
+    from { clip-path: inset(0 100% 0 0); }
+    to { clip-path: inset(0); }
+  }
+
+  @supports (animation-timeline: scroll()) {
+    .reading-progress::after {
+      content: "";
+      position: absolute;
+      inset: auto 0 0;
+      height: 3px;
+      background: var(--brand-sand);
+      transform-origin: left;
+      animation: reading-progress linear both;
+      animation-timeline: scroll(root);
+    }
+
+    @keyframes reading-progress {
+      from { transform: scaleX(0); }
+      to { transform: scaleX(1); }
+    }
+  }
+}

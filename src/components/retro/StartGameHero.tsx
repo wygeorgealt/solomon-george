@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import { MotionReveal } from "./MotionReveal";
 import { motion, useReducedMotion } from "framer-motion";
 import { RetroButton } from "@/components/retro/RetroButton";
 import {
@@ -51,7 +52,7 @@ export function StartGameHero() {
       <div className="mx-auto max-w-6xl px-5 pt-12 pb-16 sm:px-8 sm:pt-16 sm:pb-20">
         <div className="grid items-center gap-12 lg:grid-cols-12 lg:gap-14">
           {/* Left: Taped Polaroid Portrait (inspired by rashedatjinadu.com) */}
-          <div className="lg:col-span-5 flex justify-center">
+          <MotionReveal variant="photo" delay={0.2} className="lg:col-span-5 flex justify-center">
             <div className="relative w-full max-w-[340px] sm:max-w-[370px]">
               {/* Offset retro backing card */}
               <div
@@ -79,10 +80,10 @@ export function StartGameHero() {
                 </div>
               </figure>
             </div>
-          </div>
+          </MotionReveal>
 
           {/* Right: Editorial headline, bio & dual CTAs */}
-          <div className="lg:col-span-7 space-y-6 text-center lg:text-left">
+          <MotionReveal delay={0.26} className="lg:col-span-7 space-y-6 text-center lg:text-left">
             <div className="inline-flex items-center gap-2.5 rounded-full border-2 border-black bg-[#FFC400] px-4 py-1.5 font-mono text-xs font-bold text-black retro-shadow-sm">
               <span className="h-2.5 w-2.5 rounded-full border border-black bg-[#00BFAE]" />
               PLAYER 01 // {visitorName.toUpperCase()}
@@ -105,7 +106,7 @@ export function StartGameHero() {
                 Get In Touch
               </RetroButton>
             </div>
-          </div>
+          </MotionReveal>
         </div>
       </div>
     </section>

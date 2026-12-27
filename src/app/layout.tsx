@@ -30,6 +30,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
+      data-scroll-behavior="smooth"
       className={`${allo.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col bg-[#2347F5] text-[#111111] selection:bg-[#FFC400] selection:text-black">

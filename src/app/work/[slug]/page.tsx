@@ -286,13 +286,14 @@ export default async function CaseStudyDetailPage({
               <div className="rounded-[2rem] border-[3px] border-black bg-white p-5 sm:p-8 lg:p-10 retro-shadow-md">
                 <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 sm:gap-7 lg:gap-8">
                   {galleryImages.map((src, imageIndex) => (
-                    <PhoneFrame
-                      key={src}
-                      src={src}
-                      alt={`${study.title} app screen ${imageIndex + 1}`}
-                      sizes="(max-width: 640px) 42vw, (max-width: 1024px) 28vw, 22vw"
-                      className="mx-auto w-full max-w-[240px]"
-                    />
+                    <MotionReveal key={src} variant="card" delay={0.06 * (imageIndex % 3)}>
+                      <PhoneFrame
+                        src={src}
+                        alt={`${study.title} app screen ${imageIndex + 1}`}
+                        sizes="(max-width: 640px) 42vw, (max-width: 1024px) 28vw, 22vw"
+                        className="mx-auto w-full max-w-[240px]"
+                      />
+                    </MotionReveal>
                   ))}
                 </div>
               </div>

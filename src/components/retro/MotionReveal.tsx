@@ -1,38 +1,34 @@
 "use client";
 
-import { motion, useReducedMotion } from "framer-motion";
-import type { ReactNode } from "react";
+import { useInView } from "framer-motion";
+import { useRef, type ReactNode } from "react";
+import { useVisitorName } from "./VisitorExperience";
 
 interface MotionRevealProps {
   children: ReactNode;
   delay?: number;
   className?: string;
+  variant?: "rise" | "card" | "photo";
 }
 
 export function MotionReveal({
   children,
   delay = 0,
   className = "",
+  variant = "rise",
 }: MotionRevealProps) {
-  const shouldReduceMotion = useReducedMotion();
-
-  if (shouldReduceMotion) {
-    return <div className={className}>{children}</div>;
-  }
+  const ref = useRef<HTMLDivElement>(null);
+  const started = Boolean(useVisitorName());
+  const visible = useInView(ref, { once: true, margin: "0px 0px -24px 0px" });
 
   return (
-    <motion.div
-      initial={{ opacity: 0, y: 14 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: "-40px" }}
-      transition={{
-        duration: 0.32,
-        delay,
-        ease: [0.23, 1, 0.32, 1],
-      }}
-      className={className}
+    <div
+      ref={ref}
+      className={`reveal reveal-${variant} ${className}`}
+      data-visible={started && visible}
+      style={{ transitionDelay: `${delay}s` }}
     >
       {children}
-    </motion.div>
+    </div>
   );
 }

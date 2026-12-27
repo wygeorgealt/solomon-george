@@ -1,3 +1,4 @@
+import { MotionReveal } from "./MotionReveal";
 import Link from "next/link";
 import { profile } from "@/data/portfolio";
 
@@ -10,7 +11,7 @@ const socialLinks = [
 export function RetroFooter() {
   return (
     <footer className="w-full border-t-2 border-black bg-[#2347F5] text-white">
-      <div className="mx-auto flex max-w-6xl flex-col gap-6 px-5 py-7 sm:px-8 md:flex-row md:items-center md:justify-between md:gap-8 md:py-8">
+      <MotionReveal className="mx-auto flex max-w-6xl flex-col gap-6 px-5 py-7 sm:px-8 md:flex-row md:items-center md:justify-between md:gap-8 md:py-8">
         <div className="space-y-1">
           <Link href="/" className="font-display text-lg font-bold tracking-tight hover:text-[#FFC400]">
             {profile.name}.
@@ -44,7 +45,7 @@ export function RetroFooter() {
             ))}
           </div>
         </div>
-      </div>
+      </MotionReveal>
     </footer>
   );
 }

@@ -132,7 +132,7 @@ export default function HomePage() {
         aria-label="Equipped stack"
         className="w-full border-b-2 border-black bg-[#2347F5] py-4 text-white"
       >
-        <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-center gap-x-8 gap-y-2 px-5 sm:px-8">
+        <MotionReveal className="mx-auto flex max-w-6xl flex-wrap items-center justify-center gap-x-8 gap-y-2 px-5 sm:px-8">
           {[
             "React Native",
             "Expo",
@@ -151,15 +151,14 @@ export default function HomePage() {
               {tech}
             </span>
           ))}
-        </div>
+        </MotionReveal>
       </section>
 
       {/* Player Stats + Overlapping Multi-Color Badges */}
       <section className="w-full border-y-2 border-black bg-[#00BFAE] py-16 sm:py-20">
         <div className="mx-auto max-w-5xl px-5 sm:px-8">
-          <MotionReveal>
-            <div className="grid items-center gap-12 md:grid-cols-12">
-            <div className="md:col-span-7 space-y-4">
+          <div className="grid items-center gap-12 md:grid-cols-12">
+            <MotionReveal className="md:col-span-7 space-y-4">
               <h2 className="text-3xl sm:text-5xl font-black tracking-[-0.03em] leading-[1.1] text-[#0F1717]">
                 Every build begins with a problem worth{" "}
                 <span className="relative inline-block">
@@ -175,9 +174,9 @@ export default function HomePage() {
                 sharing the sketches, experiments, and little details that get
                 them there.
               </p>
-            </div>
+            </MotionReveal>
 
-            <div className="md:col-span-5 flex items-center justify-center">
+            <MotionReveal variant="photo" delay={0.08} className="md:col-span-5 flex items-center justify-center">
               <div className="relative flex items-center">
                 <div className="z-10 flex h-36 w-36 flex-col items-center justify-center rounded-full border-2 border-black bg-[#FFC400] text-black retro-shadow-md">
                   <span className="text-3xl font-black tabular-nums leading-none">
@@ -196,9 +195,8 @@ export default function HomePage() {
                   </span>
                 </div>
               </div>
-            </div>
-            </div>
-          </MotionReveal>
+            </MotionReveal>
+          </div>
         </div>
       </section>
 
@@ -222,7 +220,7 @@ export default function HomePage() {
 
         <div className="grid items-stretch gap-6 lg:grid-cols-2">
           {serviceRates.map((service, index) => (
-            <MotionReveal key={service.id} delay={0.05 * (index + 1)}>
+            <MotionReveal key={service.id} variant="card" delay={0.06 * (index % 3)}>
               <RetroWindow
                 titleId={service.id}
                 badge={service.term}
@@ -284,7 +282,7 @@ export default function HomePage() {
           {caseStudies.filter((study) => study.slug === "setorial" || study.slug === "skeeme").map((study, index) => {
             const isReversed = index % 2 === 1;
             return (
-              <MotionReveal key={study.slug} delay={0.05 * (index + 1)}>
+              <MotionReveal key={study.slug} variant="card" delay={0.06 * (index % 3)}>
                 <article
                   className={`relative grid gap-0 overflow-visible rounded-3xl border-2 border-black bg-white text-black shadow-[5px_5px_0_#111] md:items-center ${
                     isReversed

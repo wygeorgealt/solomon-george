@@ -12,7 +12,7 @@ export function ScribbleUnderline({
       viewBox="0 0 220 18"
       fill="none"
       aria-hidden="true"
-      className={`w-full h-3 ${className}`}
+      className={`scribble-underline w-full h-3 ${className}`}
       preserveAspectRatio="none"
     >
       <path

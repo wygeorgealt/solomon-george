@@ -73,7 +73,7 @@ export default function ContactPage() {
           className="grid items-stretch gap-6 lg:grid-cols-2"
         >
           {serviceRates.map((service, index) => (
-            <MotionReveal key={service.id} delay={0.05 * (index + 1)}>
+            <MotionReveal key={service.id} variant="card" delay={0.06 * (index % 3)}>
               <RetroWindow
                 titleId={service.id}
                 badge={service.term}
