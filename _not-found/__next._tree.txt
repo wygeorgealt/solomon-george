@@ -1,4 +1,4 @@
-:HL["/solomon-george/_next/static/chunks/3hmvj2tdni525.css","style"]
+:HL["/solomon-george/_next/static/chunks/2gwnq_x3xe1pv.css","style"]
 2:[["children",{"s":"__PAGE__","h":160}]]
 1:[["children",{"s":"/_not-found","h":64,"c":"$Q2"}]]
-0:{"b":"o79RXeYoGYRBbLCeun_a_","t":{"t":{"s":"","h":16,"c":"$Q1"}}}
+0:{"b":"8rDSe90jhTVLbn_Bw_aQp","t":{"t":{"s":"","h":16,"c":"$Q1"}}}
